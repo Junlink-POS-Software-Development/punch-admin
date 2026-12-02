@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   Sparkles,
+  FolderArchive,
   Settings,
   LogOut,
   ChevronRight,
@@ -56,7 +57,7 @@ export function MobileNav() {
     { name: 'Staff', href: '/staff', icon: Users },
   ]
 
-  const isMoreActive = pathname.startsWith('/junfue-ai') || pathname.startsWith('/settings')
+  const isMoreActive = pathname.startsWith('/file-manager') || pathname.startsWith('/junfue-ai') || pathname.startsWith('/settings')
 
   return (
     <>
@@ -94,6 +95,28 @@ export function MobileNav() {
 
         {/* More Menu Items */}
         <div className="space-y-2">
+          <Link
+            href="/file-manager"
+            onClick={() => setIsMoreOpen(false)}
+            className={cn(
+              'flex items-center justify-between rounded-xl p-3 text-sm font-medium transition-colors',
+              pathname.startsWith('/file-manager')
+                ? 'bg-primary/10 text-primary border border-primary/20'
+                : 'hover:bg-accent text-foreground'
+            )}
+          >
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                <FolderArchive className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-semibold">File Manager</div>
+                <div className="text-xs text-muted-foreground">Store media & customer folders</div>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+          </Link>
+
           <Link
             href="/junfue-ai"
             onClick={() => setIsMoreOpen(false)}

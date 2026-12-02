@@ -8,6 +8,7 @@ import {
   Users, 
   Store, 
   Receipt, 
+  FolderArchive,
   Sparkles, 
   Settings,
   ChevronLeft,
@@ -21,6 +22,7 @@ const navigation = [
   { name: 'Staff', href: '/staff', icon: Users },
   { name: 'Stores', href: '/stores', icon: Store },
   { name: 'Transactions', href: '/transaction', icon: Receipt },
+  { name: 'File Manager', href: '/file-manager', icon: FolderArchive },
   { name: 'Jun Fue AI', href: '/junfue-ai', icon: Sparkles },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]

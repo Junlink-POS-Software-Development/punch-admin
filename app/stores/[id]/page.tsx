@@ -5,10 +5,11 @@ import { ArrowLeft, Package, Receipt } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
-import { Settings, ClipboardList, DollarSign, History, LayoutDashboard, Trash2, RotateCcw, Hash, RefreshCw } from "lucide-react";
+import { Settings, ClipboardList, DollarSign, History, LayoutDashboard, FolderArchive, Trash2, RotateCcw, Hash, RefreshCw } from "lucide-react";
 import StoreDashboardSection from "./components/dashboard/StoreDashboardSection";
 import SalesHistorySection from "./components/sales-history/SalesHistorySection";
 import CashoutRecordsSection from "./components/cashout-records/CashoutRecordsSection";
+import { FileManagerView } from "@/app/file-manager/components/FileManagerView";
 import { useStore } from "../hooks/useStore";
 import { useStoreStats } from "../hooks/useStoreStats";
 import { useRegenerateCode } from "../hooks/useRegenerateCode";
@@ -18,7 +19,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ManageAdmins from "../components/ManageAdmins";
 import OwnershipTransfer from "../components/OwnershipTransfer";
 
-type Tab = "dashboard" | "sales-history" | "cashout-records" | "audit-logs" | "settings";
+type Tab = "dashboard" | "sales-history" | "cashout-records" | "file-manager" | "audit-logs" | "settings";
 
 export default function StoreDashboardPage() {
   const params = useParams();
@@ -85,6 +86,11 @@ export default function StoreDashboardPage() {
       id: "cashout-records",
       label: "Cashout Records",
       icon: DollarSign,
+    },
+    {
+      id: "file-manager",
+      label: "File Manager",
+      icon: FolderArchive,
     },
     {
       id: "audit-logs",
@@ -172,6 +178,7 @@ export default function StoreDashboardPage() {
         {activeTab === "dashboard" && <StoreDashboardSection storeId={storeId} />}
         {activeTab === "sales-history" && <SalesHistorySection storeId={storeId} />}
         {activeTab === "cashout-records" && <CashoutRecordsSection storeId={storeId} />}
+        {activeTab === "file-manager" && <FileManagerView lockedStoreId={storeId} />}
         {activeTab === "audit-logs" && (
           <div className="p-8 text-center text-muted-foreground border rounded-lg bg-card">
             <h3 className="font-medium text-lg text-foreground mb-2">Audit Logs</h3>
